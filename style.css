@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: linear-gradient(to bottom right, #ffdde1, #ee9ca7);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 450px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    animation: fadeIn 1s ease;
+}
+
+.title {
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.text {
+    font-size: 15px;
+    margin-bottom: 15px;
+    color: #444;
+    line-height: 1.6;
+}
+
+.love {
+    text-align: center;
+    font-size: 22px;
+    margin: 10px 0 20px 0;
+    color: #e63946;
+    font-weight: 600;
+}
+
+.heart {
+    animation: heartbeat 1.4s infinite;
+    display: inline-block;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #e63946;
+    color: white;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #c5303b;
+}
+
+.secret {
+    display: none;
+    margin-top: 15px;
+    text-align: center;
+    font-size: 16px;
+    color: #c9184a;
+    font-weight: 600;
+}
+
+/* Animations */
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+#hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.heart-float {
+    position: absolute;
+    color: #ff4d6d;
+    font-size: 20px;
+    animation: floatUp linear infinite;
+    opacity: 0.9;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) scale(0.8);
+        opacity: 0.4;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-20vh) scale(1.4);
+        opacity: 0;
+    }
+}
